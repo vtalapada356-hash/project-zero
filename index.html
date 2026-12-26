@@ -1,0 +1,708 @@
+# project-zero
+PROJECT ZERO 4.0 - AI Powered Idea Generator Website
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT ZERO 4.0</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:16px;
+ font-family:Arial,sans-serif;
+ background:#080b18;
+ color:white;
+ transition:.3s;
+}
+
+header{
+ text-align:center;
+ padding:30px 15px;
+ border-radius:22px;
+ background:linear-gradient(135deg,#101d45,#35145b);
+ border:1px solid #40558e;
+}
+
+header h1{
+ color:#00f5ff;
+ font-size:32px;
+ letter-spacing:3px;
+}
+
+header p{color:#c4d2f5}
+
+.card{
+ background:#121a30;
+ border:1px solid #293e68;
+ padding:20px;
+ border-radius:18px;
+ margin:18px 0;
+}
+
+h2{color:#00eaff}
+
+button,select{
+ border:0;
+ padding:13px 16px;
+ border-radius:11px;
+ margin:5px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button{
+ background:#00d9e9;
+ color:#07121c;
+}
+
+button:active{transform:scale(.96)}
+
+.nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+
+.nav button{
+ background:#273657;
+ color:white;
+}
+
+input,textarea,select{
+ font-size:16px;
+}
+
+input,textarea{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border-radius:10px;
+ background:#080f22;
+ border:1px solid #00d9e9;
+ color:white;
+}
+
+textarea{
+ min-height:110px;
+ resize:vertical;
+}
+
+.result{
+ color:#00f5ff;
+ white-space:pre-wrap;
+ line-height:1.8;
+ margin-top:18px;
+ overflow-wrap:anywhere;
+}
+
+.small{background:#a78bfa}
+
+.saved{
+ background:#202c48;
+ padding:14px;
+ border-radius:12px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+
+.saved button{background:#ff7777}
+
+footer{
+ text-align:center;
+ color:#8292b9;
+ padding:25px;
+}
+
+.light{
+ background:#edf1fa;
+ color:#10182a;
+}
+
+.light .card{
+ background:white;
+ color:#10182a;
+}
+
+.light input,.light textarea{
+ background:#f2f5fa;
+ color:#10182a;
+}
+
+.light .saved{
+ background:#e3eafa;
+ color:#10182a;
+}
+
+.light header{
+ background:linear-gradient(135deg,#dce8ff,#e8d9ff);
+}
+
+.light header p{color:#29395d}
+
+.light .result{color:#006b9b}
+
+.light footer{color:#53617b}
+
+@media(max-width:450px){
+ body{padding:10px}
+ header h1{font-size:26px}
+ .card{padding:15px}
+ button{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PROJECT ZERO</h1>
+<p>VERSION 4.0</p>
+<p>THE ULTIMATE DISCOVERY LAB</p>
+<p>Think Beyond Imagination 🚀</p>
+</header>
+
+<div class="nav">
+<button onclick="show('ideas')">💡 IDEAS</button>
+<button onclick="show('problem')">🧠 SOLVER</button>
+<button onclick="show('lab')">🔬 INVENTION</button>
+<button onclick="show('saved')">⭐ SAVED</button>
+</div>
+
+<div style="text-align:center;margin:15px">
+
+<select id="lang" onchange="changeLang()">
+<option value="en">English</option>
+<option value="gu">ગુજરાતી</option>
+<option value="hi">हिन्दी</option>
+</select>
+
+<button class="small" onclick="toggleTheme()">🌗 THEME</button>
+
+</div>
+
+<!-- IDEA GENERATOR -->
+
+<section id="ideas" class="card">
+
+<h2 id="ideaTitle">💡 SMART IDEA GENERATOR</h2>
+
+<p id="ideaDesc">Discover something amazing!</p>
+
+<input id="search" placeholder="🔍 Search an idea..." oninput="searchIdeas()">
+
+<button onclick="generate()">GENERATE IDEA 🚀</button>
+
+<div id="idea" class="result">
+Your next discovery awaits...
+</div>
+
+<button onclick="save('idea')">⭐ SAVE</button>
+<button onclick="copyText('idea')">📋 COPY</button>
+<button onclick="shareText('idea')">📤 SHARE</button>
+
+<div id="searchResults"></div>
+
+</section>
+
+<!-- PROBLEM SOLVER -->
+
+<section id="problem" class="card" style="display:none">
+
+<h2 id="solverTitle">🧠 SMART PROBLEM SOLVER</h2>
+
+<textarea id="problemInput"
+placeholder="Describe your problem here..."></textarea>
+
+<button onclick="solve()">FIND SOLUTION</button>
+
+<div id="solution" class="result"></div>
+
+<button onclick="save('solution')">⭐ SAVE</button>
+<button onclick="copyText('solution')">📋 COPY</button>
+<button onclick="shareText('solution')">📤 SHARE</button>
+
+</section>
+
+<!-- INVENTION LAB -->
+
+<section id="lab" class="card" style="display:none">
+
+<h2 id="labTitle">🔬 INVENTION LAB</h2>
+
+<p>Combine two objects and discover something new!</p>
+
+<input id="one" placeholder="Enter first object">
+
+<input id="two" placeholder="Enter second object">
+
+<button onclick="invent()">CREATE INVENTION 🚀</button>
+
+<div id="invention" class="result"></div>
+
+<button onclick="save('invention')">⭐ SAVE</button>
+<button onclick="copyText('invention')">📋 COPY</button>
+<button onclick="shareText('invention')">📤 SHARE</button>
+
+</section>
+
+<!-- SAVED IDEAS -->
+
+<section id="saved" class="card" style="display:none">
+
+<h2>⭐ MY SAVED COLLECTION</h2>
+
+<div id="savedList"></div>
+
+</section>
+
+<footer>
+PROJECT ZERO 4.0
+<p>Imagine • Create • Discover</p>
+</footer>
+
+<script>
+
+let current={};
+
+let language="en";
+
+const ideas={
+
+en:[
+"Create a smart water-saving system for homes.",
+"Invent a better way to organize daily tasks.",
+"Design a low-cost device to help farmers.",
+"Create a new method to teach children.",
+"Invent a reusable packaging solution.",
+"Design a system to reduce electricity waste.",
+"Create a tool that helps people learn faster.",
+"Imagine a new way to recycle everyday objects.",
+"Design a helpful product for elderly people.",
+"Invent a simple solution for noisy environments.",
+"Create a smart plant monitoring system.",
+"Design an automatic book organizer.",
+"Invent a portable solar study lamp.",
+"Create a smart classroom attendance system.",
+"Design an eco-friendly shopping bag.",
+"Invent a device to detect water leakage.",
+"Create a digital homework planner.",
+"Design a smart waste sorting system.",
+"Invent a low-cost weather station.",
+"Create a helpful tool for small businesses."
+],
+
+gu:[
+"ઘર માટે પાણી બચાવવાની સ્માર્ટ સિસ્ટમ બનાવો.",
+"રોજિંદા કાર્યો ગોઠવવાની નવી રીત શોધો.",
+"ખેડૂતો માટે ઓછા ખર્ચનું ઉપકરણ બનાવો.",
+"બાળકોને ભણાવવાની નવી પદ્ધતિ બનાવો.",
+"ફરીથી ઉપયોગ કરી શકાય તેવું પેકેજિંગ બનાવો.",
+"વીજળી બચાવવાની સ્માર્ટ સિસ્ટમ બનાવો.",
+"લોકોને ઝડપથી શીખવામાં મદદ કરતું સાધન બનાવો.",
+"રોજિંદી વસ્તુઓને રિસાયકલ કરવાની નવી રીત શોધો.",
+"વૃદ્ધ લોકોને મદદરૂપ થાય તેવી વસ્તુ બનાવો.",
+"અવાજ ઘટાડવા માટે સરળ ઉપાય શોધો."
+],
+
+hi:[
+"घर के लिए स्मार्ट पानी बचाने की प्रणाली बनाएं।",
+"रोजमर्रा के काम व्यवस्थित करने का नया तरीका खोजें।",
+"किसानों के लिए कम लागत वाला उपकरण बनाएं।",
+"बच्चों को पढ़ाने का नया तरीका बनाएं।",
+"दोबारा इस्तेमाल होने वाली पैकेजिंग बनाएं।",
+"बिजली बचाने वाली स्मार्ट प्रणाली बनाएं।",
+"लोगों को जल्दी सीखने में मदद करने वाला टूल बनाएं।",
+"रोजमर्रा की चीजों को रीसायकल करने का नया तरीका खोजें।",
+"बुजुर्गों की मदद करने वाला उत्पाद बनाएं।",
+"शोर कम करने का आसान उपाय खोजें।"
+]
+
+};
+
+const words={
+
+en:{
+idea:"💡 SMART IDEA GENERATOR",
+solver:"🧠 SMART PROBLEM SOLVER",
+lab:"🔬 INVENTION LAB",
+generate:"GENERATE IDEA 🚀",
+solve:"FIND SOLUTION",
+invent:"CREATE INVENTION 🚀",
+placeholder:"Describe your problem here...",
+desc:"Discover something amazing!",
+saved:"⭐ MY SAVED COLLECTION",
+problem:"YOUR PROBLEM:",
+approach:"POSSIBLE SOLUTION:",
+steps:[
+"1. Identify the main cause.",
+"2. Break the problem into smaller parts.",
+"3. Think of three possible solutions.",
+"4. Test the simplest safe solution.",
+"5. Improve it using feedback."
+]
+},
+
+gu:{
+idea:"💡 સ્માર્ટ વિચાર જનરેટર",
+solver:"🧠 સમસ્યા ઉકેલ",
+lab:"🔬 શોધ પ્રયોગશાળા",
+generate:"નવો વિચાર મેળવો 🚀",
+solve:"ઉકેલ શોધો",
+invent:"નવી શોધ બનાવો 🚀",
+placeholder:"તમારી સમસ્યા અહીં લખો...",
+desc:"કંઈક નવું શોધો!",
+saved:"⭐ મારા સાચવેલા વિચારો",
+problem:"તમારી સમસ્યા:",
+approach:"શક્ય ઉકેલ:",
+steps:[
+"1. સમસ્યાનું મુખ્ય કારણ શોધો.",
+"2. સમસ્યાને નાના ભાગોમાં વહેંચો.",
+"3. ત્રણ શક્ય ઉકેલો વિચારો.",
+"4. સૌથી સરળ અને સુરક્ષિત ઉકેલ અજમાવો.",
+"5. પ્રતિસાદથી સુધારો."
+]
+},
+
+hi:{
+idea:"💡 स्मार्ट आइडिया जनरेटर",
+solver:"🧠 समस्या समाधान",
+lab:"🔬 आविष्कार प्रयोगशाला",
+generate:"नया विचार प्राप्त करें 🚀",
+solve:"समाधान खोजें",
+invent:"नया आविष्कार बनाएं 🚀",
+placeholder:"अपनी समस्या यहां लिखें...",
+desc:"कुछ नया खोजें!",
+saved:"⭐ मेरे सेव किए गए विचार",
+problem:"आपकी समस्या:",
+approach:"संभावित समाधान:",
+steps:[
+"1. मुख्य कारण पहचानें।",
+"2. समस्या को छोटे भागों में बांटें।",
+"3. तीन संभावित समाधान सोचें।",
+"4. सबसे आसान और सुरक्षित समाधान आजमाएं।",
+"5. प्रतिक्रिया से सुधार करें।"
+]
+}
+
+};
+
+function generate(){
+
+let list=ideas[language];
+
+let i=Math.floor(Math.random()*list.length);
+
+current.idea=list[i];
+
+document.getElementById("idea").innerText=current.idea;
+
+}
+
+function solve(){
+
+let p=document.getElementById("problemInput").value.trim();
+
+if(!p){
+alert("Please enter a problem!");
+return;
+}
+
+let w=words[language];
+
+current.solution=
+w.problem+"\n"+p+
+"\n\n"+w.approach+"\n"+
+w.steps.join("\n");
+
+document.getElementById("solution").innerText=current.solution;
+
+}
+
+function invent(){
+
+let a=document.getElementById("one").value.trim();
+
+let b=document.getElementById("two").value.trim();
+
+if(!a||!b){
+alert("Enter both objects!");
+return;
+}
+
+current.invention=
+
+"NEW INVENTION CONCEPT\n\n"+
+a+" + "+b+
+"\n\nPURPOSE:\n"+
+"Explore how these two objects could work together.\n\n"+
+"DESIGN PLAN:\n"+
+"1. Identify the purpose.\n"+
+"2. Decide what each object contributes.\n"+
+"3. Draw a simple design.\n"+
+"4. Review safety and usefulness.\n"+
+"5. Improve the concept.";
+
+document.getElementById("invention").innerText=current.invention;
+
+}
+
+function show(id){
+
+["ideas","problem","lab","saved"].forEach(x=>{
+document.getElementById(x).style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+
+if(id==="saved")displaySaved();
+
+}
+
+function getSaved(){
+
+return JSON.parse(localStorage.getItem("zero4")||"[]");
+
+}
+
+function save(type){
+
+let value=current[type];
+
+if(!value){
+alert("Create something first!");
+return;
+}
+
+let list=getSaved();
+
+list.push({
+text:value,
+date:new Date().toLocaleDateString()
+});
+
+localStorage.setItem("zero4",JSON.stringify(list));
+
+alert("Successfully Saved! ⭐");
+
+}
+
+function displaySaved(){
+
+let list=getSaved();
+
+let box=document.getElementById("savedList");
+
+box.innerHTML="";
+
+if(list.length===0){
+box.innerText="No saved ideas yet.";
+return;
+}
+
+list.forEach((item,i)=>{
+
+let div=document.createElement("div");
+
+div.className="saved";
+
+let p=document.createElement("p");
+
+p.textContent=item.text;
+
+let date=document.createElement("small");
+
+date.textContent="Saved: "+item.date;
+
+let del=document.createElement("button");
+
+del.textContent="DELETE";
+
+del.onclick=()=>removeSaved(i);
+
+let copy=document.createElement("button");
+
+copy.textContent="COPY";
+
+copy.onclick=()=>copyValue(item.text);
+
+div.append(p,date,document.createElement("br"),copy,del);
+
+box.appendChild(div);
+
+});
+
+}
+
+function removeSaved(i){
+
+let list=getSaved();
+
+list.splice(i,1);
+
+localStorage.setItem("zero4",JSON.stringify(list));
+
+displaySaved();
+
+}
+
+function copyValue(value){
+
+if(!value)return;
+
+if(navigator.clipboard){
+
+navigator.clipboard.writeText(value)
+.then(()=>alert("Copied successfully!"))
+.catch(()=>fallbackCopy(value));
+
+}else{
+
+fallbackCopy(value);
+
+}
+
+}
+
+function fallbackCopy(value){
+
+let area=document.createElement("textarea");
+
+area.value=value;
+
+document.body.appendChild(area);
+
+area.select();
+
+document.execCommand("copy");
+
+area.remove();
+
+alert("Copied!");
+
+}
+
+function copyText(type){
+
+let value=current[type];
+
+if(!value){
+alert("Nothing to copy!");
+return;
+}
+
+copyValue(value);
+
+}
+
+function shareText(type){
+
+let value=current[type];
+
+if(!value){
+alert("Nothing to share!");
+return;
+}
+
+if(navigator.share){
+
+navigator.share({
+title:"PROJECT ZERO",
+text:value
+}).catch(()=>{});
+
+}else{
+
+copyValue(value);
+
+}
+
+}
+
+function searchIdeas(){
+
+let q=document.getElementById("search").value.toLowerCase();
+
+let list=ideas[language];
+
+let result=list.filter(x=>x.toLowerCase().includes(q));
+
+let box=document.getElementById("searchResults");
+
+box.innerHTML="";
+
+result.forEach(x=>{
+
+let div=document.createElement("div");
+
+div.className="saved";
+
+div.textContent=x;
+
+box.appendChild(div);
+
+});
+
+}
+
+function toggleTheme(){
+
+document.body.classList.toggle("light");
+
+localStorage.setItem(
+"zeroTheme",
+document.body.classList.contains("light")?"light":"dark"
+);
+
+}
+
+function changeLang(){
+
+language=document.getElementById("lang").value;
+
+let w=words[language];
+
+document.getElementById("ideaTitle").innerText=w.idea;
+
+document.getElementById("solverTitle").innerText=w.solver;
+
+document.getElementById("labTitle").innerText=w.lab;
+
+document.getElementById("ideaDesc").innerText=w.desc;
+
+document.getElementById("problemInput").placeholder=w.placeholder;
+
+document.querySelector("#ideas button").innerText=w.generate;
+
+document.querySelector("#problem button").innerText=w.solve;
+
+document.querySelector("#lab button").innerText=w.invent;
+
+document.querySelector("#saved h2").innerText=w.saved;
+
+document.getElementById("searchResults").innerHTML="";
+
+document.getElementById("search").value="";
+
+current={};
+
+document.getElementById("idea").innerText="";
+
+document.getElementById("solution").innerText="";
+
+document.getElementById("invention").innerText="";
+
+}
+
+if(localStorage.getItem("zeroTheme")==="light"){
+
+document.body.classList.add("light");
+
+}
+
+</script>
+
+</body>
+</html>
