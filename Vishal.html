@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT ZERO 3.0</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:#080b18;
+ color:white;
+ transition:.3s;
+}
+header{
+ text-align:center;
+ padding:25px 10px;
+ background:linear-gradient(135deg,#111c40,#25104a);
+ border:1px solid #394b83;
+ border-radius:20px;
+}
+h1{
+ color:#00f5ff;
+ font-size:30px;
+ letter-spacing:3px;
+}
+header p{color:#b9c8e9}
+.card{
+ background:#121a30;
+ border:1px solid #283b60;
+ padding:20px;
+ border-radius:18px;
+ margin:18px 0;
+}
+h2{color:#00eaff}
+button,select{
+ border:0;
+ padding:13px;
+ border-radius:10px;
+ margin:5px;
+ font-weight:bold;
+}
+button{
+ background:#00d9e9;
+ color:#07121c;
+}
+input,textarea{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border-radius:10px;
+ background:#080f22;
+ border:1px solid #00d9e9;
+ color:white;
+ font-size:16px;
+}
+.result{
+ color:#00f5ff;
+ white-space:pre-wrap;
+ line-height:1.7;
+ margin-top:18px;
+}
+.nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+.nav button{
+ background:#273657;
+ color:white;
+}
+.small{background:#a78bfa}
+.saved{
+ background:#202c48;
+ padding:12px;
+ border-radius:10px;
+ margin:12px 0;
+}
+.light{
+ background:#edf1fa;
+ color:#10182a;
+}
+.light .card{background:white;color:#10182a}
+.light input,.light textarea{
+ background:#f2f5fa;
+ color:#10182a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PROJECT ZERO</h1>
+<p>VERSION 3.0</p>
+<p>THE INVENTION DISCOVERY LAB</p>
+<p>Think Beyond Imagination 🚀</p>
+</header>
+
+<div class="nav">
+<button onclick="show('ideas')">💡 IDEAS</button>
+<button onclick="show('problem')">🧠 SOLVER</button>
+<button onclick="show('lab')">🔬 INVENTION LAB</button>
+<button onclick="show('saved')">⭐ SAVED</button>
+</div>
+
+<div style="text-align:center;margin:15px">
+<select id="lang" onchange="changeLang()">
+<option value="en">English</option>
+<option value="gu">ગુજરાતી</option>
+<option value="hi">हिन्दी</option>
+</select>
+<button class="small" onclick="document.body.classList.toggle('light')">
+🌗 THEME
+</button>
+</div>
+
+<section id="ideas" class="card">
+<h2>💡 SMART IDEA GENERATOR</h2>
+<p>Discover something new.</p>
+<button onclick="generate()">GENERATE IDEA</button>
+<div id="idea" class="result">Your next discovery awaits...</div>
+<button onclick="save('idea')">⭐ SAVE</button>
+<button onclick="copyText('idea')">📋 COPY</button>
+</section>
+
+<section id="problem" class="card" style="display:none">
+<h2>🧠 PROBLEM SOLVER</h2>
+<textarea id="problemInput" placeholder="Describe a problem..."></textarea>
+<button onclick="solve()">FIND SOLUTION</button>
+<div id="solution" class="result"></div>
+<button onclick="save('solution')">⭐ SAVE</button>
+<button onclick="copyText('solution')">📋 COPY</button>
+</section>
+
+<section id="lab" class="card" style="display:none">
+<h2>🔬 INVENTION LAB</h2>
+<input id="one" placeholder="Enter first object">
+<input id="two" placeholder="Enter second object">
+<button onclick="invent()">CREATE INVENTION</button>
+<div id="invention" class="result"></div>
+<button onclick="save('invention')">⭐ SAVE</button>
+<button onclick="copyText('invention')">📋 COPY</button>
+</section>
+
+<section id="saved" class="card" style="display:none">
+<h2>⭐ MY SAVED IDEAS</h2>
+<div id="savedList"></div>
+</section>
+
+<script>
+
+let current={};
+
+const ideas=[
+"Create a smart water-saving system for homes.",
+"Invent a better way to organize daily tasks.",
+"Design a low-cost device to help farmers.",
+"Create a new method to teach children.",
+"Invent a reusable packaging solution.",
+"Design a system to reduce electricity waste.",
+"Create a tool that helps people learn faster.",
+"Imagine a new way to recycle everyday objects.",
+"Design a helpful product for elderly people.",
+"Invent a simple solution for noisy environments."
+];
+
+function generate(){
+let i=Math.floor(Math.random()*ideas.length);
+current.idea=ideas[i];
+document.getElementById("idea").innerText=current.idea;
+}
+
+function solve(){
+let p=document.getElementById("problemInput").value.trim();
+if(!p){alert("Please enter a problem!");return}
+current.solution=
+"YOUR PROBLEM:\n"+p+
+"\n\nPOSSIBLE APPROACH:\n"+
+"1. Identify the main cause.\n"+
+"2. Break the problem into smaller parts.\n"+
+"3. Think of three possible solutions.\n"+
+"4. Test the simplest safe solution.\n"+
+"5. Improve it using feedback.";
+document.getElementById("solution").innerText=current.solution;
+}
+
+function invent(){
+let a=document.getElementById("one").value.trim();
+let b=document.getElementById("two").value.trim();
+if(!a||!b){alert("Enter both objects!");return}
+current.invention=
+"NEW INVENTION CONCEPT\n\n"+
+a+" + "+b+
+"\n\nPURPOSE:\nExplore how these two objects could work together.\n\n"+
+"DESIGN CHALLENGE:\nSketch a safe prototype. Decide what each object contributes and test whether the combination is useful.";
+document.getElementById("invention").innerText=current.invention;
+}
+
+function show(id){
+["ideas","problem","lab","saved"].forEach(x=>{
+document.getElementById(x).style.display="none";
+});
+document.getElementById(id).style.display="block";
+if(id==="saved")displaySaved();
+}
+
+function save(type){
+let value=current[type];
+if(!value){alert("Create something first!");return}
+let list=JSON.parse(localStorage.getItem("zero3")||"[]");
+list.push(value);
+localStorage.setItem("zero3",JSON.stringify(list));
+alert("Successfully Saved!");
+}
+
+function displaySaved(){
+let list=JSON.parse(localStorage.getItem("zero3")||"[]");
+document.getElementById("savedList").innerHTML=
+list.length?list.map((x,i)=>
+'<div class="saved">'+
+x+
+'<br><button onclick="removeSaved('+i+')">DELETE</button></div>'
+).join(""):"No saved ideas yet.";
+}
+
+function removeSaved(i){
+let list=JSON.parse(localStorage.getItem("zero3")||"[]");
+list.splice(i,1);
+localStorage.setItem("zero3",JSON.stringify(list));
+displaySaved();
+}
+
+function copyText(type){
+let value=current[type];
+if(!value){alert("Nothing to copy!");return}
+if(navigator.clipboard){
+navigator.clipboard.writeText(value)
+.then(()=>alert("Copied!"))
+.catch(()=>alert("Copy not supported. Please select the text."));
+}else{
+alert("Copy not supported in this browser.");
+}
+}
+
+function changeLang(){
+let l=document.getElementById("lang").value;
+let t={
+en:["SMART IDEA GENERATOR","PROBLEM SOLVER","INVENTION LAB"],
+gu:["સ્માર્ટ વિચાર જનરેટર","સમસ્યા ઉકેલ","શોધ પ્રયોગશાળા"],
+hi:["स्मार्ट विचार जनरेटर","समस्या समाधान","आविष्कार प्रयोगशाला"]
+};
+document.querySelector("#ideas h2").innerText="💡 "+t[l][0];
+document.querySelector("#problem h2").innerText="🧠 "+t[l][1];
+document.querySelector("#lab h2").innerText="🔬 "+t[l][2];
+}
+
+</script>
+</body>
+</html>
