@@ -169,8 +169,8 @@ footer{
 <button onclick="show('problem')">🧠 SOLVER</button>
 <button onclick="show('lab')">🔬 INVENTION</button>
 <button onclick="show('saved')">⭐ SAVED</button>
-</div>
-
+ <button onclick="show('ai')">🤖 AI ASSISTANT</button>
+<\div>
 <div style="text-align:center;margin:15px">
 
 <select id="lang" onchange="changeLang()">
@@ -247,7 +247,22 @@ placeholder="Describe your problem here..."></textarea>
 <button onclick="shareText('invention')">📤 SHARE</button>
 
 </section>
+<!-- AI ASSISTANT -->
 
+<section id="ai" class="card" style="display:none">
+
+<h2>🤖 AI SMART ASSISTANT</h2>
+
+<p>Ask me anything!</p>
+
+<textarea id="aiQuestion"
+placeholder="Type your question here..."></textarea>
+
+<button onclick="askAI()">SEND 🚀</button>
+
+<div id="aiAnswer" class="result"></div>
+
+</section>
 <!-- SAVED IDEAS -->
 
 <section id="saved" class="card" style="display:none">
@@ -719,6 +734,21 @@ document.body.classList.add("light");
 }
 
 </script>
+<script>
+function askAI(){
 
+let question = document.getElementById("aiQuestion").value;
+
+if(question.trim() === ""){
+alert("Please type your question!");
+return;
+}
+
+document.getElementById("aiAnswer").innerHTML =
+"🤖 Your question: " + question +
+"<br><br>AI Assistant is ready!";
+}
+   </script>
+ 
 </body>
 </html>
