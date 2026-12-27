@@ -436,13 +436,43 @@ document.getElementById("idea").innerText=current.idea;
 
 }
 
-function solve(){
+async function solve(){
 
-let p=document.getElementById("problemInput").value.trim();
+let p = document.getElementById("problemInput").value.trim();
 
 if(!p){
 alert("Please enter a problem!");
 return;
+}
+
+document.getElementById("solution").innerText = "🤖 AI is thinking...";
+
+try {
+
+let response = await fetch(
+"https://project-zero-ai.vtalapada356.workers.dev",
+{
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({ question: p })
+}
+);
+
+let data = await response.json();
+
+current.solution = data.answer || "No answer received.";
+
+document.getElementById("solution").innerText = current.solution;
+
+} catch(error) {
+
+document.getElementById("solution").innerText =
+"AI Error: " + error.message;
+
+}
+
 }
 
 let w=words[language];
