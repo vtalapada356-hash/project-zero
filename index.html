@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>PROJECT ZERO 4.0</title>
 
 <style>
-
 *{box-sizing:border-box}
 
 body{
@@ -59,8 +58,6 @@ background:#00d9e9;
 color:#07121c;
 }
 
-button:active{transform:scale(.96)}
-
 .nav{
 display:flex;
 flex-wrap:wrap;
@@ -72,10 +69,6 @@ background:#273657;
 color:white;
 }
 
-input,textarea,select{
-font-size:16px;
-}
-
 input,textarea{
 width:100%;
 padding:14px;
@@ -84,12 +77,10 @@ border-radius:10px;
 background:#080f22;
 border:1px solid #00d9e9;
 color:white;
+font-size:16px;
 }
 
-textarea{
-min-height:110px;
-resize:vertical;
-}
+textarea{min-height:110px}
 
 .result{
 color:#00f5ff;
@@ -106,7 +97,6 @@ background:#202c48;
 padding:14px;
 border-radius:12px;
 margin:12px 0;
-overflow-wrap:anywhere;
 }
 
 .saved button{background:#ff7777}
@@ -134,7 +124,6 @@ color:#10182a;
 
 .light .saved{
 background:#e3eafa;
-color:#10182a;
 }
 
 .light header{
@@ -145,220 +134,100 @@ background:linear-gradient(135deg,#dce8ff,#e8d9ff);
 
 .light .result{color:#006b9b}
 
-.light footer{color:#53617b}
-
 @media(max-width:450px){
 body{padding:10px}
 header h1{font-size:26px}
 .card{padding:15px}
-button{padding:12px}
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
 <h1>PROJECT ZERO</h1>
-
 <p>VERSION 4.0</p>
-
 <p>THE ULTIMATE DISCOVERY LAB</p>
-
 <p>Think Beyond Imagination 🚀</p>
-
 </header>
 
-
-<!-- NAVIGATION -->
-
 <div class="nav">
-
 <button onclick="show('ideas')">💡 IDEAS</button>
-
 <button onclick="show('problem')">🧠 SOLVER</button>
-
 <button onclick="show('lab')">🔬 INVENTION</button>
-
 <button onclick="show('saved')">⭐ SAVED</button>
-
 <button onclick="show('ai')">🤖 AI ASSISTANT</button>
-
 </div>
-
 
 <div style="text-align:center;margin:15px">
-
 <select id="lang" onchange="changeLang()">
-
 <option value="en">English</option>
-
 <option value="gu">ગુજરાતી</option>
-
 <option value="hi">हिन्दी</option>
-
 </select>
-
 <button class="small" onclick="toggleTheme()">🌗 THEME</button>
-
 </div>
-
-
-<!-- IDEA GENERATOR -->
 
 <section id="ideas" class="card">
-
 <h2 id="ideaTitle">💡 SMART IDEA GENERATOR</h2>
-
 <p id="ideaDesc">Discover something amazing!</p>
-
-<input
-id="search"
-placeholder="🔍 Search an idea..."
-oninput="searchIdeas()"
->
-
-<button id="generateBtn" onclick="generate()">
-GENERATE IDEA 🚀
-</button>
-
-<div id="idea" class="result">
-Your next discovery awaits...
-</div>
-
+<input id="search" placeholder="🔍 Search an idea..." oninput="searchIdeas()">
+<button onclick="generate()">GENERATE IDEA 🚀</button>
+<div id="idea" class="result">Your next discovery awaits...</div>
 <button onclick="save('idea')">⭐ SAVE</button>
-
 <button onclick="copyText('idea')">📋 COPY</button>
-
 <button onclick="shareText('idea')">📤 SHARE</button>
-
 <div id="searchResults"></div>
-
 </section>
-
-
-<!-- PROBLEM SOLVER -->
 
 <section id="problem" class="card" style="display:none">
-
-<h2 id="solverTitle">🧠 SMART PROBLEM SOLVER</h2>
-
-<textarea
-id="problemInput"
-placeholder="Describe your problem here..."
-></textarea>
-
-<button id="solveBtn" onclick="solve()">
-FIND SOLUTION
-</button>
-
+<h2>🧠 SMART PROBLEM SOLVER</h2>
+<textarea id="problemInput" placeholder="Describe your problem here..."></textarea>
+<button onclick="solve()">FIND SOLUTION</button>
 <div id="solution" class="result"></div>
-
 <button onclick="save('solution')">⭐ SAVE</button>
-
 <button onclick="copyText('solution')">📋 COPY</button>
-
 <button onclick="shareText('solution')">📤 SHARE</button>
-
 </section>
-
-
-<!-- INVENTION LAB -->
 
 <section id="lab" class="card" style="display:none">
-
-<h2 id="labTitle">🔬 INVENTION LAB</h2>
-
+<h2>🔬 INVENTION LAB</h2>
 <p>Combine two objects and discover something new!</p>
-
 <input id="one" placeholder="Enter first object">
-
 <input id="two" placeholder="Enter second object">
-
-<button id="inventBtn" onclick="invent()">
-CREATE INVENTION 🚀
-</button>
-
+<button onclick="invent()">CREATE INVENTION 🚀</button>
 <div id="invention" class="result"></div>
-
 <button onclick="save('invention')">⭐ SAVE</button>
-
 <button onclick="copyText('invention')">📋 COPY</button>
-
 <button onclick="shareText('invention')">📤 SHARE</button>
-
 </section>
-
-
-<!-- AI ASSISTANT -->
 
 <section id="ai" class="card" style="display:none">
-
 <h2>🤖 AI SMART ASSISTANT</h2>
-
 <p>Ask me anything!</p>
-
-<textarea
-id="aiQuestion"
-placeholder="Type your question here..."
-></textarea>
-
+<textarea id="aiQuestion" placeholder="Type your question here..."></textarea>
 <button onclick="askAI()">SEND 🚀</button>
-
 <div id="aiAnswer" class="result"></div>
-
 </section>
-
-
-<!-- SAVED IDEAS -->
 
 <section id="saved" class="card" style="display:none">
-
-<h2 id="savedTitle">⭐ MY SAVED COLLECTION</h2>
-
+<h2>⭐ MY SAVED COLLECTION</h2>
 <div id="savedList"></div>
-
 </section>
 
-
-<!-- FOOTER -->
-
 <footer>
-
-<h3 style="color:#00f5ff;letter-spacing:2px;">
-PROJECT ZERO 4.0
-</h3>
-
+<h3 style="color:#00f5ff">PROJECT ZERO 4.0</h3>
 <p>Imagine • Create • Discover</p>
-
-<div style="margin-top:25px;padding:15px;border-top:1px solid #40558e;">
-
 <p>Created & Developed By</p>
-
-<h2 style="color:#00f5ff;letter-spacing:3px;">
-BALVANT TALPADA
-</h2>
-
+<h2>BALVANT TALPADA</h2>
 <p>© 2026 BALVANT TALPADA | All Rights Reserved.</p>
-
-</div>
-
 </footer>
-
-
 <script>
 
-let current={};
+let current = {};
+let language = "en";
 
-let language="en";
-
-
-/* IDEAS */
-
-const ideas={
-
+const ideas = {
 en:[
 "Create a smart water-saving system for homes.",
 "Invent a better way to organize daily tasks.",
@@ -369,17 +238,7 @@ en:[
 "Create a tool that helps people learn faster.",
 "Imagine a new way to recycle everyday objects.",
 "Design a helpful product for elderly people.",
-"Invent a simple solution for noisy environments.",
-"Create a smart plant monitoring system.",
-"Design an automatic book organizer.",
-"Invent a portable solar study lamp.",
-"Create a smart classroom attendance system.",
-"Design an eco-friendly shopping bag.",
-"Invent a device to detect water leakage.",
-"Create a digital homework planner.",
-"Design a smart waste sorting system.",
-"Invent a low-cost weather station.",
-"Create a helpful tool for small businesses."
+"Create a smart plant monitoring system."
 ],
 
 gu:[
@@ -390,46 +249,265 @@ gu:[
 "ફરીથી ઉપયોગ કરી શકાય તેવું પેકેજિંગ બનાવો.",
 "વીજળી બચાવવાની સ્માર્ટ સિસ્ટમ બનાવો.",
 "લોકોને ઝડપથી શીખવામાં મદદ કરતું સાધન બનાવો.",
-"રોજિંદી વસ્તુઓને રિસાયકલ કરવાની નવી રીત શોધો.",
+"વસ્તુઓને રિસાયકલ કરવાની નવી રીત શોધો.",
 "વૃદ્ધ લોકોને મદદરૂપ થાય તેવી વસ્તુ બનાવો.",
-"અવાજ ઘટાડવા માટે સરળ ઉપાય શોધો."
+"સ્માર્ટ પ્લાન્ટ મોનિટરિંગ સિસ્ટમ બનાવો."
 ],
 
 hi:[
-"घर के लिए स्मार्ट पानी बचाने की प्रणाली बनाएं।",
+"घर के लिए पानी बचाने वाली स्मार्ट प्रणाली बनाएं।",
 "रोजमर्रा के काम व्यवस्थित करने का नया तरीका खोजें।",
 "किसानों के लिए कम लागत वाला उपकरण बनाएं।",
-"बच्चों को पढ़ाने का नया तरीका बनाएं।",
+"बच्चों को पढ़ाने की नई पद्धति बनाएं।",
 "दोबारा इस्तेमाल होने वाली पैकेजिंग बनाएं।",
 "बिजली बचाने वाली स्मार्ट प्रणाली बनाएं।",
-"लोगों को जल्दी सीखने में मदद करने वाला टूल बनाएं।",
-"रोजमर्रा की चीजों को रीसायकल करने का नया तरीका खोजें।",
+"जल्दी सीखने में मदद करने वाला टूल बनाएं।",
+"चीजों को रीसायकल करने का नया तरीका खोजें।",
 "बुजुर्गों की मदद करने वाला उत्पाद बनाएं।",
-"शोर कम करने का आसान उपाय खोजें।"
+"स्मार्ट प्लांट मॉनिटरिंग सिस्टम बनाएं।"
 ]
-
 };
 
 
-/* LANGUAGE TEXT */
+/* NAVIGATION */
 
-const words={
+function show(id){
+["ideas","problem","lab","saved","ai"].forEach(function(x){
+document.getElementById(x).style.display="none";
+});
 
-en:{
-idea:"💡 SMART IDEA GENERATOR",
-solver:"🧠 SMART PROBLEM SOLVER",
-lab:"🔬 INVENTION LAB",
-generate:"GENERATE IDEA 🚀",
-solve:"FIND SOLUTION",
-invent:"CREATE INVENTION 🚀",
-placeholder:"Describe your problem here...",
-desc:"Discover something amazing!",
-saved:"⭐ MY SAVED COLLECTION"
-},
+document.getElementById(id).style.display="block";
 
-gu:{
-idea:"💡 સ્માર્ટ વિચાર જનરેટર",
-solver:"🧠 સમસ્યા ઉકેલ",
-lab:"🔬 શોધ પ્રયોગશાળા",
-generate:"નવો વિચાર મેળવો 🚀",
-solve:"ઉક
+if(id==="saved"){
+displaySaved();
+}
+}
+
+
+/* IDEA GENERATOR */
+
+function generate(){
+let list=ideas[language];
+let random=Math.floor(Math.random()*list.length);
+
+let result=list[random];
+
+document.getElementById("idea").innerText=result;
+
+current.idea=result;
+}
+
+
+/* SEARCH IDEAS */
+
+function searchIdeas(){
+
+let query=document.getElementById("search").value.toLowerCase();
+
+let list=ideas[language];
+
+let results=list.filter(function(item){
+return item.toLowerCase().includes(query);
+});
+
+let box=document.getElementById("searchResults");
+
+box.innerHTML="";
+
+results.forEach(function(item){
+
+let p=document.createElement("p");
+p.className="result";
+p.innerText="💡 "+item;
+
+box.appendChild(p);
+
+});
+
+}
+
+
+/* SAVED COLLECTION */
+
+function getSaved(){
+
+try{
+return JSON.parse(localStorage.getItem("zero4")) || [];
+}catch(error){
+return [];
+}
+
+}
+
+
+function save(id){
+
+let value=document.getElementById(id).innerText.trim();
+
+if(!value){
+alert("Nothing to save!");
+return;
+}
+
+let saved=getSaved();
+
+saved.push(value);
+
+localStorage.setItem("zero4",JSON.stringify(saved));
+
+alert("Saved successfully! ⭐");
+
+}
+
+
+function displaySaved(){
+
+let box=document.getElementById("savedList");
+
+box.innerHTML="";
+
+let saved=getSaved();
+
+if(saved.length===0){
+box.innerText="No saved items yet.";
+return;
+}
+
+saved.forEach(function(item,index){
+
+let div=document.createElement("div");
+div.className="saved";
+
+let p=document.createElement("p");
+p.innerText=item;
+
+let del=document.createElement("button");
+del.innerText="DELETE";
+del.onclick=function(){
+deleteSaved(index);
+};
+
+div.appendChild(p);
+div.appendChild(del);
+
+box.appendChild(div);
+
+});
+
+}
+
+
+function deleteSaved(index){
+
+let saved=getSaved();
+
+saved.splice(index,1);
+
+localStorage.setItem("zero4",JSON.stringify(saved));
+
+displaySaved();
+
+}
+
+
+/* COPY TEXT */
+
+function copyText(id){
+
+let value=document.getElementById(id).innerText;
+
+if(!value.trim()){
+alert("Nothing to copy!");
+return;
+}
+
+if(navigator.clipboard && window.isSecureContext){
+
+navigator.clipboard.writeText(value)
+.then(function(){
+alert("Copied successfully!");
+})
+.catch(function(){
+fallbackCopy(value);
+});
+
+}else{
+fallbackCopy(value);
+}
+
+}
+
+
+function fallbackCopy(value){
+
+let textarea=document.createElement("textarea");
+
+textarea.value=value;
+
+document.body.appendChild(textarea);
+
+textarea.select();
+
+document.execCommand("copy");
+
+textarea.remove();
+
+alert("Copied!");
+
+}
+
+
+/* SHARE TEXT */
+
+function shareText(id){
+
+let value=document.getElementById(id).innerText;
+
+if(!value.trim()){
+alert("Nothing to share!");
+return;
+}
+
+if(navigator.share){
+
+navigator.share({
+title:"PROJECT ZERO 4.0",
+text:value
+});
+
+}else{
+copyText(id);
+}
+
+}
+
+
+/* INVENTION
+/* AI ASSISTANT */
+
+async function askAI(){
+
+let question=document.getElementById("aiQuestion").value.trim();
+
+let box=document.getElementById("aiAnswer");
+
+if(!question){
+alert("Please type your question!");
+return;
+}
+
+box.innerText="🤖 AI is thinking...";
+
+try{
+let answer=await sendQuestion(question);
+box.innerText=answer;
+}catch(error){
+box.innerText="AI Error: "+error.message;
+}
+
+}
+
+</script>
+
+</body>
+</html>
