@@ -735,20 +735,44 @@ document.body.classList.add("light");
 
 </script>
 <script>
-function askAI(){
-
-let question = document.getElementById("aiQuestion").value;
-
-if(question.trim() === ""){
-alert("Please type your question!");
-return;
-}
 
 document.getElementById("aiAnswer").innerHTML =
 "🤖 Your question: " + question +
 "<br><br>AI Assistant is ready!";
 }
    </script>
+ <script>
+async function askAI() {
+  const question = document.getElementById("aiQuestion").value.trim();
+  const answer = document.getElementById("aiAnswer");
+
+  if (!question) {
+    answer.innerHTML = "Please enter a question!";
+    return;
+  }
+
+  answer.innerHTML = "🤖 Connecting...";
+
+  try {
+    const response = await fetch(
+      "https://project-zero-ai.vtalapada356.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question: question })
+      }
+    );
+
+    const data = await response.json();
+    answer.textContent = data.answer || "No answer received.";
+
+  } catch (error) {
+    answer.textContent = "Connection error! Please try again.";
+  }
+}
+ </script>
  
 </body>
 </html>
