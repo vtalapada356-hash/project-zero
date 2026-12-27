@@ -480,9 +480,58 @@ copyText(id);
 }
 
 }
+/* INVENTION LAB */
+
+function invent(){
+
+let one=document.getElementById("one").value.trim();
+let two=document.getElementById("two").value.trim();
+let box=document.getElementById("invention");
+
+if(!one || !two){
+alert("Please enter both objects!");
+return;
+}
+
+let result="🚀 NEW INVENTION\n\n"+
+"Combination: "+one+" + "+two+
+"\n\nConcept: A creative product combining both objects."+
+"\n\nPurpose: To make everyday life easier.";
+
+box.innerText=result;
+current.invention=result;
+
+}
 
 
-/* INVENTION
+/* AI WORKER CONNECTION */
+
+async function sendQuestion(question){
+
+const response=await fetch(
+"https://project-zero-ai.vtalapada356.workers.dev",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+question:question
+})
+}
+);
+
+if(!response.ok){
+throw new Error("Server Error: "+response.status);
+}
+
+const data=await response.json();
+
+return data.answer || data.response || data.result || "AI answer not found.";
+
+}
+
+
 /* AI ASSISTANT */
 
 async function askAI(){
@@ -499,14 +548,18 @@ return;
 box.innerText="🤖 AI is thinking...";
 
 try{
+
 let answer=await sendQuestion(question);
+
 box.innerText=answer;
+
 }catch(error){
+
 box.innerText="AI Error: "+error.message;
-}
 
 }
 
+}
 </script>
 
 </body>
