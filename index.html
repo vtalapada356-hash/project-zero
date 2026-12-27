@@ -256,6 +256,10 @@ placeholder="Describe your problem here..."></textarea>
 <p>Ask me anything!</p>
 
 <textarea id="aiQuestion"
+ <button onclick="startVoice()" 
+style="background:#00e5ff;color:black;padding:12px;border-radius:10px;">
+🎙️ SPEAK NOW
+</button>
 placeholder="Type your question here..."></textarea>
 
 <button onclick="askAI()">SEND 🚀</button>
@@ -772,6 +776,26 @@ async function askAI() {
     answer.textContent = "Connection error! Please try again.";
   }
 }
+  function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "gu-IN";
+  recognition.interimResults = false;
+
+  recognition.onresult = function(event) {
+    document.getElementById("aiQuestion").value =
+      event.results[0][0].transcript;
+  };
+
+  recognition.start();
+  }
  </script>
  
 </body>
